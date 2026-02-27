@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AmreshWears – Wear Your Career</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --yellow: #FFD600;
+      --black: #111111;
+      --white: #FFFFFF;
+      --gray: #f5f5f5;
+      --mid-gray: #e0e0e0;
+      --red: #e53935;
+      --green: #2e7d32;
+      --accent: #FF6B00;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ===== TOP ANNOUNCEMENT BAR ===== */
+    .announcement-bar {
+      background: var(--black);
+      color: var(--yellow);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      animation: ticker 1s ease-in;
+    }
+    @keyframes ticker { from { opacity:0; transform: translateY(-20px); } to { opacity:1; transform: translateY(0); } }
+
+    /* ===== HEADER / NAV ===== */
+    header {
+      background: var(--white);
+      border-bottom: 2px solid var(--black);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+    }
+    .logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 42px;
+      letter-spacing: 3px;
+      color: var(--black);
+      line-height: 1;
+    }
+    .logo span { color: var(--yellow); background: var(--black); padding: 0 6px; }
+    .header-actions { display: flex; gap: 24px; align-items: center; }
+    .header-actions a {
+      text-decoration: none;
+      color: var(--black);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .header-actions a:hover { color: var(--accent); }
+    .hire-btn {
+      background: var(--yellow);
+      color: var(--black) !important;
+      padding: 8px 20px;
+      border-radius: 4px;
+      border: 2px solid var(--black);
+      font-size: 13px !important;
+      font-weight: 900 !important;
+    }
+    .hire-btn:hover { background: var(--black) !important; color: var(--yellow) !important; }
+
+    .nav-bar {
+      display: flex;
+      gap: 0;
+      border-top: 1px solid var(--mid-gray);
+      padding: 0 40px;
+      overflow-x: auto;
+    }
+    .nav-bar a {
+      text-decoration: none;
+      color: var(--black);
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 10px 20px;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-bar a:hover, .nav-bar a.active { border-bottom: 3px solid var(--yellow); color: var(--black); }
+    .new-tag {
+      background: var(--red);
+      color: white;
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      background: var(--black);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-left {
+      padding: 60px 40px 60px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-badge {
+      background: var(--yellow);
+      color: var(--black);
+      display: inline-block;
+      padding: 6px 16px;
+      font-weight: 900;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 88px;
+      line-height: 0.9;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .hero-title .highlight { color: var(--yellow); }
+    .hero-subtitle {
+      font-size: 16px;
+      color: #aaa;
+      margin-bottom: 30px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 36px;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 36px;
+      color: var(--yellow);
+      line-height: 1;
+    }
+    .stat-label { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+    }
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--black);
+      padding: 14px 32px;
+      font-weight: 900;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent); color: white; }
+    .btn-outline {
+      background: transparent;
+      color: white;
+      padding: 14px 32px;
+      font-weight: 900;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 2px solid white;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: white; color: black; }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+      overflow: hidden;
+    }
+    .hero-avatar {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 6px solid var(--yellow);
+      background: linear-gradient(135deg, #FFD600 0%, #FF6B00 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', cursive;
+      font-size: 100px;
+      color: var(--black);
+      position: relative;
+      z-index: 2;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+    .hero-ring {
+      position: absolute;
+      border: 2px dashed rgba(255,214,0,0.3);
+      border-radius: 50%;
+    }
+    .ring1 { width: 340px; height: 340px; }
+    .ring2 { width: 420px; height: 420px; animation: spin 20s linear infinite; }
+    .ring3 { width: 500px; height: 500px; animation: spin 30s linear infinite reverse; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .availability-badge {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      background: var(--green);
+      color: white;
+      padding: 8px 16px;
+      font-weight: 900;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot { width: 8px; height: 8px; background: #76ff03; border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 60px 40px; }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 36px;
+      border-bottom: 3px solid var(--black);
+      padding-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 48px;
+      letter-spacing: 2px;
+    }
+    .section-title .tag {
+      font-family: 'Nunito', sans-serif;
+      font-size: 12px;
+      background: var(--yellow);
+      color: var(--black);
+      padding: 3px 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      vertical-align: middle;
+      margin-left: 10px;
+    }
+    .see-all {
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--black);
+      text-decoration: underline;
+    }
+
+    /* ===== CATEGORIES / QUICK LINKS ===== */
+    .categories {
+      background: var(--gray);
+      padding: 40px;
+    }
+    .cat-grid {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .cat-card {
+      min-width: 140px;
+      background: var(--white);
+      border: 2px solid var(--black);
+      text-align: center;
+      padding: 20px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: var(--black);
+      display: block;
+    }
+    .cat-card:hover { background: var(--yellow); transform: translateY(-4px); box-shadow: 4px 4px 0 var(--black); }
+    .cat-icon { font-size: 32px; margin-bottom: 8px; }
+    .cat-label { font-weight: 900; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .cat-count { font-size: 11px; color: #666; margin-top: 3px; }
+
+    /* ===== PRODUCT CARDS (Experience / Internship) ===== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      border: 2px solid var(--black);
+      background: var(--white);
+      overflow: hidden;
+      transition: all 0.25s;
+      position: relative;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 8px 8px 0 var(--black); }
+    .card-image {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-image.yellow-bg { background: var(--yellow); }
+    .card-image.black-bg { background: var(--black); }
+    .card-image.orange-bg { background: #FF6B00; }
+    .card-image.blue-bg { background: #1565C0; }
+    .card-image.teal-bg { background: #00695C; }
+    .card-image.purple-bg { background: #4527A0; }
+    .card-image.red-bg { background: var(--red); }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--red);
+      color: white;
+      padding: 4px 10px;
+      font-weight: 900;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .card-badge.green { background: var(--green); }
+    .card-badge.yellow { background: var(--yellow); color: var(--black); }
+    .card-badge.black { background: var(--black); color: var(--yellow); }
+    .card-body { padding: 18px 20px 20px; }
+    .card-brand {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #888;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .card-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .card-duration {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      background: var(--gray);
+      padding: 4px 10px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border: 1px solid var(--mid-gray);
+    }
+    .card-desc {
+      font-size: 13px;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .card-bullets {
+      list-style: none;
+      margin-bottom: 14px;
+    }
+    .card-bullets li {
+      font-size: 12.5px;
+      color: #333;
+      padding: 4px 0;
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .card-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 11px;
+    }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tag-pill {
+      background: var(--gray);
+      border: 1px solid var(--mid-gray);
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 100px;
+      color: #555;
+    }
+    .card-achievement {
+      background: linear-gradient(135deg, #FFF8E1, #FFF3CD);
+      border: 1px solid #FFD600;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7c5c00;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .add-to-cart {
+      display: block;
+      width: 100%;
+      background: var(--black);
+      color: var(--yellow);
+      border: none;
+      padding: 12px;
+      font-weight: 900;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: all 0.2s;
+    }
+    .add-to-cart:hover { background: var(--yellow); color: var(--black); }
+
+    /* ===== SKILLS SECTION ===== */
+    .skills-section { background: var(--black); color: var(--white); }
+    .skills-section .section-title { color: var(--white); }
+    .skills-section .section-title .tag { background: var(--yellow); color: var(--black); }
+    .skills-section .see-all { color: var(--yellow); }
+    .skills-section .section-header { border-bottom-color: #444; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      background: #1a1a1a;
+      border: 2px solid #333;
+      padding: 24px 20px;
+      text-align: center;
+      transition: all 0.25s;
+      cursor: default;
+    }
+    .skill-card:hover { border-color: var(--yellow); background: #222; transform: scale(1.03); }
+    .skill-icon { font-size: 36px; margin-bottom: 12px; }
+    .skill-name { font-weight: 900; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .skill-bar-bg { background: #333; height: 6px; border-radius: 3px; }
+    .skill-bar { height: 6px; background: var(--yellow); border-radius: 3px; transition: width 1s ease; }
+    .skill-level { font-size: 11px; color: #888; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ===== CERTIFICATIONS (featured row) ===== */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .cert-card {
+      border: 2px solid var(--black);
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: all 0.2s;
+      background: var(--white);
+    }
+    .cert-card:hover { background: var(--yellow); transform: translateY(-4px); box-shadow: 6px 6px 0 var(--black); }
+    .cert-icon-wrap {
+      width: 56px;
+      height: 56px;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .cert-card:hover .cert-icon-wrap { background: var(--white); }
+    .cert-title { font-family: 'Barlow Condensed', sans-serif; font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+    .cert-by { font-size: 12px; color: #666; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .cert-card:hover .cert-by { color: #333; }
+    .cert-desc { font-size: 12.5px; color: #555; margin-top: 6px; line-height: 1.5; }
+    .cert-card:hover .cert-desc { color: #222; }
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--green);
+      margin-top: 8px;
+    }
+
+    /* ===== EDUCATION TIMELINE ===== */
+    .edu-section { background: var(--gray); }
+    .edu-list { display: flex; flex-direction: column; gap: 0; }
+    .edu-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 0;
+      border: 2px solid var(--black);
+      border-bottom: none;
+      transition: background 0.2s;
+    }
+    .edu-item:last-child { border-bottom: 2px solid var(--black); }
+    .edu-item:hover { background: var(--yellow); }
+    .edu-year {
+      background: var(--black);
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', cursive;
+      font-size: 32px;
+      padding: 20px;
+      border-right: 2px solid var(--black);
+    }
+    .edu-content { padding: 20px 24px; }
+    .edu-degree { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .edu-inst { font-size: 13px; color: #555; font-weight: 600; }
+    .edu-item:hover .edu-inst { color: #333; }
+
+    /* ===== PROJECTS / CORPORATE ===== */
+    .project-card {
+      border: 2px solid var(--black);
+      padding: 28px;
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      transition: all 0.2s;
+      margin-bottom: 16px;
+    }
+    .project-card:hover { background: var(--yellow); transform: translateX(8px); box-shadow: 6px 0 0 var(--black); }
+    .project-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 56px;
+      color: var(--mid-gray);
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .project-card:hover .project-num { color: var(--black); }
+    .project-name { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+    .project-role { font-size: 13px; color: #666; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .project-card:hover .project-role { color: #333; }
+    .project-desc { font-size: 13px; color: #444; line-height: 1.6; }
+    .project-card:hover .project-desc { color: #222; }
+    .project-period {
+      text-align: right;
+      font-size: 12px;
+      font-weight: 700;
+      color: #888;
+      white-space: nowrap;
+    }
+
+    /* ===== CONTACT / FOOTER ===== */
+    .contact-section {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 80px 40px;
+    }
+    .contact-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 72px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .contact-title .y { color: var(--yellow); }
+    .contact-sub { color: #aaa; font-size: 16px; margin-bottom: 40px; font-weight: 600; }
+    .contact-cards {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .contact-card {
+      background: #1a1a1a;
+      border: 2px solid #333;
+      padding: 20px 28px;
+      text-align: center;
+      min-width: 200px;
+      transition: all 0.2s;
+    }
+    .contact-card:hover { border-color: var(--yellow); background: #222; }
+    .contact-card .cc-icon { font-size: 28px; margin-bottom: 8px; }
+    .contact-card .cc-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #888; font-weight: 700; margin-bottom: 4px; }
+    .contact-card .cc-value { font-size: 14px; font-weight: 700; color: var(--yellow); }
+
+    footer {
+      background: var(--yellow);
+      color: var(--black);
+      text-align: center;
+      padding: 20px;
+      font-weight: 900;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-top: 3px solid var(--black);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-title { font-size: 60px; }
+      .header-top { padding: 12px 20px; }
+      .logo { font-size: 30px; }
+      section { padding: 40px 20px; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-num { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  🎓 MBA 2026 | IIM Sirmaur &nbsp;·&nbsp; Available for Full-Time Roles &nbsp;·&nbsp; Six Sigma Black Belt &nbsp;·&nbsp; Open to Relocation 🚀
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div class="logo">AMRESH<span>WEARS</span></div>
+    <div class="header-actions">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#certs">Certs</a>
+      <a href="#education">Education</a>
+      <a href="#contact" class="hire-btn">🤝 Hire Me</a>
+    </div>
+  </div>
+  <nav class="nav-bar">
+    <a href="#experience" class="active">Work Experience</a>
+    <a href="#internship">Summer Internship <span class="new-tag">NEW</span></a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#certs">Certifications</a>
+    <a href="#education">Education</a>
+    <a href="#documents">📁 My Drive <span class="new-tag">LINK</span></a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">🔥 Available for Hire – Class of 2026</div>
+    <h1 class="hero-title">AMRESH<br><span class="highlight">KUMAR</span></h1>
+    <p class="hero-subtitle">MBA Candidate @ IIM Sirmaur · Six Sigma Black Belt<br>Data Analyst · Product & Procurement Pro · Ex-TCS</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Yrs. Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$20K+</div>
+        <div class="stat-label">Cost Saved</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Awards Won</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="/cdn-cgi/l/email-protection#472c322a2635262a3522342f242f2632232f26353e7e7007202a262e2b6924282a" class="btn-primary">📩 Get in Touch</a>
+      <a href="#experience" class="btn-outline">View Portfolio</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-ring ring3"></div>
+    <div class="hero-ring ring2"></div>
+    <div class="hero-ring ring1"></div>
+    <div class="hero-avatar">AK</div>
+    <div class="availability-badge"><span class="dot"></span> Open to Work</div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories">
+  <div style="font-family:'Bebas Neue',cursive; font-size:32px; letter-spacing:2px; margin-bottom:20px;">
+    SHOP BY CATEGORY
+  </div>
+  <div class="cat-grid">
+    <a href="#experience" class="cat-card">
+      <div class="cat-icon">💼</div>
+      <div class="cat-label">Experience</div>
+      <div class="cat-count">3 Roles</div>
+    </a>
+    <a href="#internship" class="cat-card">
+      <div class="cat-icon">🌴</div>
+      <div class="cat-label">Internship</div>
+      <div class="cat-count">Mauritius</div>
+    </a>
+    <a href="#skills" class="cat-card">
+      <div class="cat-icon">⚡</div>
+      <div class="cat-label">Skills</div>
+      <div class="cat-count">5 Core Tools</div>
+    </a>
+    <a href="#certs" class="cat-card">
+      <div class="cat-icon">🏆</div>
+      <div class="cat-label">Certifications</div>
+      <div class="cat-count">5 Badges</div>
+    </a>
+    <a href="#projects" class="cat-card">
+      <div class="cat-icon">🚀</div>
+      <div class="cat-label">Projects</div>
+      <div class="cat-count">1 Corporate</div>
+    </a>
+    <a href="#education" class="cat-card">
+      <div class="cat-icon">🎓</div>
+      <div class="cat-label">Education</div>
+      <div class="cat-count">MBA & B.Tech</div>
+    </a>
+    <a href="#contact" class="cat-card">
+      <div class="cat-icon">📲</div>
+      <div class="cat-label">Contact</div>
+      <div class="cat-count">Let's Talk</div>
+    </a>
+  </div>
+</div>
+
+<!-- SUMMER INTERNSHIP -->
+<section id="internship">
+  <div class="section-header">
+    <div class="section-title">SUMMER INTERNSHIP <span class="tag">⭐ Featured</span></div>
+  </div>
+  <div class="products-grid" style="grid-template-columns: 1fr;">
+    <div class="product-card" style="display:grid; grid-template-columns:1fr 1fr;">
+      <div class="card-image yellow-bg" style="height:auto; min-height:260px; flex-direction:column; gap:12px;">
+        <span style="font-size:72px;">🏝️</span>
+        <div style="font-family:'Bebas Neue',cursive;font-size:28px;color:#111;letter-spacing:2px;">Mauritius 2025</div>
+      </div>
+      <div class="card-body">
+        <div class="card-badge green">⭐ Premium Experience</div>
+        <div style="margin-top:40px;">
+          <div class="card-brand">Constance Hospitality Management</div>
+          <div class="card-name">Project / Procurement Management Intern</div>
+          <div class="card-duration">📅 Sep '25 – Nov '25 &nbsp; | &nbsp; 🌏 Mauritius (Foreign Exchange)</div>
+          <ul class="card-bullets">
+            <li>Benchmarked 11 luxury properties across Maldives, Seychelles, Mauritius, Rodrigues & Madagascar</li>
+            <li>Identified drawing vs. on-site spec mismatches, <strong>delivering $20,000+ in cost savings</strong></li>
+            <li>Developed 2,100+ item FF&E inventory list across 24 luxury room categories</li>
+            <li>Designed procurement dashboard for Head Office with real-time enterprise-wide visibility</li>
+            <li>Executed supplier sourcing, purchase requests & maintained global master data</li>
+          </ul>
+          <div class="card-tags">
+            <span class="tag-pill">Procurement</span>
+            <span class="tag-pill">FF&E Planning</span>
+            <span class="tag-pill">Benchmarking</span>
+            <span class="tag-pill">Power BI</span>
+            <span class="tag-pill">Hospitality</span>
+          </div>
+          <div class="card-achievement">🏅 Formally recognized for procurement excellence with high-impact performance recommendation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK EXPERIENCE -->
+<section id="experience" style="background: var(--gray);">
+  <div class="section-header">
+    <div class="section-title">WORK EXPERIENCE <span class="tag">3 ROLES</span></div>
+  </div>
+  <div class="products-grid">
+
+    <!-- TCS -->
+    <div class="product-card">
+      <div class="card-image black-bg">
+        <span>🖥️</span>
+        <div class="card-badge yellow">⚡ 2 Awards</div>
+      </div>
+      <div class="card-body">
+        <div class="card-brand">Tata Consultancy Services (TCS)</div>
+        <div class="card-name">System Engineer</div>
+        <div class="card-duration">📅 Feb '22 – Jul '24 &nbsp;|&nbsp; ~2.5 years</div>
+        <ul class="card-bullets">
+          <li>Managed end-to-end data operations for <strong>50,000+ premium consumers</strong> via MDAS</li>
+          <li>Engineered advanced SQL queries for large-scale ETL and client-driven BI reporting</li>
+          <li>Built interactive dashboards for data visualization & real-time decision-making</li>
+          <li>Delivered technical support, proactive monitoring & cross-functional data delivery</li>
+        </ul>
+        <div class="card-tags">
+          <span class="tag-pill">SQL</span>
+          <span class="tag-pill">Data Analysis</span>
+          <span class="tag-pill">Dashboards</span>
+          <span class="tag-pill">MDAS</span>
+          <span class="tag-pill">BI Reporting</span>
+        </div>
+        <div class="card-achievement">🏆 2× On-the-Spot Awards + Best Team Award</div>
+        <button class="add-to-cart">📋 View Full Details</button>
+      </div>
+    </div>
+
+    <!-- ASPL -->
+    <div class="product-card">
+      <div class="card-image teal-bg">
+        <span>⚙️</span>
+        <div class="card-badge black">🔩 Engineering</div>
+      </div>
+      <div class="card-body">
+        <div class="card-brand">Amalgam Steel & Power Ltd. (ASPL)</div>
+        <div class="card-name">Graduate Engineer Trainee</div>
+        <div class="card-duration">📅 Nov '20 – Jan '22 &nbsp;|&nbsp; ~14 months</div>
+        <ul class="card-bullets">
+          <li>Appointed under VP, Mechanical Dept. in pellet & beneficiation plant operations</li>
+          <li>Led shop-floor reliability improvement & preventive maintenance planning</li>
+          <li>Reduced unplanned downtime via cross-functional corrective action implementation</li>
+          <li>Improved equipment uptime and asset utilization efficiency significantly</li>
+        </ul>
+        <div class="card-tags">
+          <span class="tag-pill">Mechanical Ops</span>
+          <span class="tag-pill">Maintenance</span>
+          <span class="tag-pill">Process Improvement</span>
+          <span class="tag-pill">CAD</span>
+        </div>
+        <div class="card-achievement">🎯 First Industry Role — Hands-on Engineering Excellence</div>
+        <button class="add-to-cart">📋 View Full Details</button>
+      </div>
+    </div>
+
+    <!-- SAE INDIA Leadership -->
+    <div class="product-card">
+      <div class="card-image orange-bg">
+        <span>🏎️</span>
+        <div class="card-badge black">🎖️ Leadership</div>
+      </div>
+      <div class="card-body">
+        <div class="card-brand">SAE India – BIT Sindri Chapter</div>
+        <div class="card-name">Vice-Chairperson</div>
+        <div class="card-duration">📅 2018 – 2020 &nbsp;|&nbsp; Student Leadership</div>
+        <ul class="card-bullets">
+          <li>Led technical initiatives and managed student engineering team</li>
+          <li>Contributed to design & development of a high-performance <strong>Formula-6 race car</strong></li>
+          <li>Represented at national-level Maruti Suzuki Formula competition</li>
+        </ul>
+        <div class="card-tags">
+          <span class="tag-pill">Leadership</span>
+          <span class="tag-pill">Formula Racing</span>
+          <span class="tag-pill">Team Management</span>
+          <span class="tag-pill">Design</span>
+        </div>
+        <div class="card-achievement">🏁 National-Level Competition — Formula-6 Racer</div>
+        <button class="add-to-cart">📋 View Full Details</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-header">
+    <div class="section-title">PROFESSIONAL SKILLS <span class="tag">Top Rated</span></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🗃️</div>
+      <div class="skill-name">SQL</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:90%"></div></div>
+      <div class="skill-level">Advanced</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Excel</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:92%"></div></div>
+      <div class="skill-level">Advanced</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📈</div>
+      <div class="skill-name">Power BI</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:85%"></div></div>
+      <div class="skill-level">Proficient</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">AI Integration</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:78%"></div></div>
+      <div class="skill-level">Intermediate</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-name">Data Mining</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:88%"></div></div>
+      <div class="skill-level">Advanced</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Six Sigma DMAIC</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:95%"></div></div>
+      <div class="skill-level">Black Belt</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛒</div>
+      <div class="skill-name">Procurement</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:82%"></div></div>
+      <div class="skill-level">Proficient</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📐</div>
+      <div class="skill-name">CAD (CATIA / NX)</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:80%"></div></div>
+      <div class="skill-level">Certified</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-header">
+    <div class="section-title">CERTIFICATIONS <span class="tag">5 Badges</span></div>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon-wrap">⚙️</div>
+      <div>
+        <div class="cert-title">Six Sigma Black Belt</div>
+        <div class="cert-by">AIGPE (Instructed)</div>
+        <div class="cert-desc">Advanced expertise in process optimization & efficiency using DMAIC methodology for complex business processes.</div>
+        <div class="verified-badge">✅ Verified</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap">📦</div>
+      <div>
+        <div class="cert-title">Breaking into Product Management</div>
+        <div class="cert-by">Geeks for Geeks</div>
+        <div class="cert-desc">Product strategy, PRDs, user research, market analysis, agile methods & cross-functional collaboration.</div>
+        <div class="verified-badge">✅ Verified</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap">📊</div>
+      <div>
+        <div class="cert-title">Google Analytics</div>
+        <div class="cert-by">Google</div>
+        <div class="cert-desc">Data interpretation, KPI tracking, performance metrics evaluation & actionable insight-driven recommendations.</div>
+        <div class="verified-badge">✅ Verified</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap">📈</div>
+      <div>
+        <div class="cert-title">Power BI</div>
+        <div class="cert-by">Udemy</div>
+        <div class="cert-desc">Advanced data visualization, interactive dashboard development, business analytics & performance reporting.</div>
+        <div class="verified-badge">✅ Verified</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap">🔧</div>
+      <div>
+        <div class="cert-title">CAD – CATIA V5 & NX</div>
+        <div class="cert-by">IDTR & Siemens</div>
+        <div class="cert-desc">Advanced 3D modeling and CAD proficiency for precise design and innovative engineering solutions.</div>
+        <div class="verified-badge">✅ Verified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE PROJECTS -->
+<section id="projects" style="background: var(--gray);">
+  <div class="section-header">
+    <div class="section-title">CORPORATE PROJECTS <span class="tag">Impact</span></div>
+  </div>
+  <div class="project-card">
+    <div class="project-num">01</div>
+    <div>
+      <div class="project-role">Sunlife Mauritius · Sustainability Consultant</div>
+      <div class="project-name">Sustainability Engagement Initiative</div>
+      <div class="project-desc">Collaborated with the Head of Sustainability at Sugar Beach Resort to identify guest awareness gaps. Designed and implemented guest-centric solutions to enhance engagement and deliver measurable sustainability outcomes — bridging data-backed insights with on-ground execution.</div>
+      <div class="card-tags" style="margin-top:10px;">
+        <span class="tag-pill">Sustainability</span>
+        <span class="tag-pill">Consulting</span>
+        <span class="tag-pill">Guest Experience</span>
+        <span class="tag-pill">Research</span>
+      </div>
+    </div>
+    <div class="project-period">May '25<br>–<br>Jun '25</div>
+  </div>
+</section>
+
+<!-- GOOGLE DRIVE DOCUMENTS -->
+<section id="documents" style="background: var(--black);">
+  <div class="section-header" style="border-bottom-color:#444;">
+    <div class="section-title" style="color:var(--white);">MY DOCUMENTS <span class="tag">📁 Drive</span></div>
+    <a href="https://drive.google.com/drive/folders/1LHfsi3pm7AUXq2LB0P3_xriYkLLx8NN6?usp=drive_link" target="_blank" class="see-all" style="color:var(--yellow);">Open Full Drive ↗</a>
+  </div>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items:stretch;">
+
+    <!-- Big Drive CTA Card -->
+    <a href="https://drive.google.com/drive/folders/1LHfsi3pm7AUXq2LB0P3_xriYkLLx8NN6?usp=drive_link" target="_blank"
+      style="text-decoration:none; background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%); border: 3px solid var(--yellow); padding: 48px 40px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:16px; transition: all 0.25s; cursor:pointer;"
+      onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 12px 40px rgba(255,214,0,0.25)'"
+      onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div style="width:64px; height:64px; background:white; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:36px; flex-shrink:0;">📁</div>
+        <div>
+          <div style="font-family:'Bebas Neue',cursive; font-size:36px; color:white; letter-spacing:2px; line-height:1;">Amresh's Drive</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:2px; font-weight:700;">Google Drive Folder</div>
+        </div>
+      </div>
+      <p style="color:rgba(255,255,255,0.85); font-size:14px; line-height:1.7; font-weight:600;">
+        Access all my project files, reports, presentations, certificates, and work samples in one place. Click to open the full Google Drive folder.
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+        <span style="background:rgba(255,255,255,0.15); color:white; padding:4px 12px; font-size:11px; font-weight:700; border-radius:100px; letter-spacing:1px;">📄 Documents</span>
+        <span style="background:rgba(255,255,255,0.15); color:white; padding:4px 12px; font-size:11px; font-weight:700; border-radius:100px; letter-spacing:1px;">📊 Reports</span>
+        <span style="background:rgba(255,255,255,0.15); color:white; padding:4px 12px; font-size:11px; font-weight:700; border-radius:100px; letter-spacing:1px;">🏅 Certificates</span>
+        <span style="background:rgba(255,255,255,0.15); color:white; padding:4px 12px; font-size:11px; font-weight:700; border-radius:100px; letter-spacing:1px;">📑 Presentations</span>
+      </div>
+      <div style="margin-top:8px; background:var(--yellow); color:var(--black); padding:12px 28px; font-weight:900; font-size:14px; text-transform:uppercase; letter-spacing:1.5px; display:inline-block;">
+        🔗 Open Google Drive ↗
+      </div>
+    </a>
+
+    <!-- Info tiles on the right -->
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="background:#1a1a1a; border:2px solid #333; padding:20px 24px; display:flex; align-items:center; gap:16px; transition: all 0.2s;"
+        onmouseover="this.style.borderColor='#FFD600'" onmouseout="this.style.borderColor='#333'">
+        <div style="font-size:32px;">📋</div>
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:18px; font-weight:700; color:white;">Resume / CV</div>
+          <div style="font-size:12px; color:#888; margin-top:3px;">Full detailed resume with all work experience & certifications</div>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1LHfsi3pm7AUXq2LB0P3_xriYkLLx8NN6?usp=drive_link" target="_blank"
+          style="margin-left:auto; background:var(--yellow); color:var(--black); padding:8px 16px; font-weight:900; font-size:12px; text-decoration:none; white-space:nowrap; flex-shrink:0;">
+          View ↗
+        </a>
+      </div>
+      <div style="background:#1a1a1a; border:2px solid #333; padding:20px 24px; display:flex; align-items:center; gap:16px; transition: all 0.2s;"
+        onmouseover="this.style.borderColor='#FFD600'" onmouseout="this.style.borderColor='#333'">
+        <div style="font-size:32px;">🏆</div>
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:18px; font-weight:700; color:white;">Certificates</div>
+          <div style="font-size:12px; color:#888; margin-top:3px;">Six Sigma, Power BI, Google Analytics & more</div>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1LHfsi3pm7AUXq2LB0P3_xriYkLLx8NN6?usp=drive_link" target="_blank"
+          style="margin-left:auto; background:var(--yellow); color:var(--black); padding:8px 16px; font-weight:900; font-size:12px; text-decoration:none; white-space:nowrap; flex-shrink:0;">
+          View ↗
+        </a>
+      </div>
+      <div style="background:#1a1a1a; border:2px solid #333; padding:20px 24px; display:flex; align-items:center; gap:16px; transition: all 0.2s;"
+        onmouseover="this.style.borderColor='#FFD600'" onmouseout="this.style.borderColor='#333'">
+        <div style="font-size:32px;">📊</div>
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:18px; font-weight:700; color:white;">Project Reports</div>
+          <div style="font-size:12px; color:#888; margin-top:3px;">CHM Mauritius, Sunlife & other project deliverables</div>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1LHfsi3pm7AUXq2LB0P3_xriYkLLx8NN6?usp=drive_link" target="_blank"
+          style="margin-left:auto; background:var(--yellow); color:var(--black); padding:8px 16px; font-weight:900; font-size:12px; text-decoration:none; white-space:nowrap; flex-shrink:0;">
+          View ↗
+        </a>
+      </div>
+      <div style="background:#1a1a1a; border:2px solid #333; padding:20px 24px; display:flex; align-items:center; gap:16px; transition: all 0.2s;"
+        onmouseover="this.style.borderColor='#FFD600'" onmouseout="this.style.borderColor='#333'">
+        <div style="font-size:32px;">🖼️</div>
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:18px; font-weight:700; color:white;">Presentations & More</div>
+          <div style="font-size:12px; color:#888; margin-top:3px;">Slide decks, dashboards & other supporting work</div>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1LHfsi3pm7AUXq2LB0P3_xriYkLLx8NN6?usp=drive_link" target="_blank"
+          style="margin-left:auto; background:var(--yellow); color:var(--black); padding:8px 16px; font-weight:900; font-size:12px; text-decoration:none; white-space:nowrap; flex-shrink:0;">
+          View ↗
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <div class="section-title">EDUCATION <span class="tag">4 Milestones</span></div>
+  </div>
+  <div class="edu-list">
+    <div class="edu-item">
+      <div class="edu-year">2026</div>
+      <div class="edu-content">
+        <div class="edu-degree">MBA – Indian Institute of Management Sirmaur</div>
+        <div class="edu-inst">🎓 IIM Sirmaur · Current Program · Graduating 2026</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2020</div>
+      <div class="edu-content">
+        <div class="edu-degree">B.Tech – Mechanical Engineering</div>
+        <div class="edu-inst">⚙️ Birsa Institute of Technology (BIT), Sindri</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2016</div>
+      <div class="edu-content">
+        <div class="edu-degree">XII – CBSE Board</div>
+        <div class="edu-inst">📚 Sri Ramkrishna Sarda M. & M., Hazaribag</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2014</div>
+      <div class="edu-content">
+        <div class="edu-degree">X – ICSE Board</div>
+        <div class="edu-inst">🏫 S.E. Rly Mixed H.S. School, CKP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-title">LET'S <span class="y">CONNECT</span></div>
+  <div class="contact-sub">Open to Full-Time Roles · Product · Operations · Analytics · Consulting</div>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="cc-icon">📧</div>
+      <div class="cc-label">Email</div>
+      <div class="cc-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="99f2ecf4f8ebf8f4ebfceaf1faf1f8ecfdf1f8ebe0a0aed9fef4f8f0f5b7faf6f4">[email&#160;protected]</a></div>
+    </div>
+    <div class="contact-card">
+      <div class="cc-icon">📞</div>
+      <div class="cc-label">Phone</div>
+      <div class="cc-value">+91 98356 63412</div>
+    </div>
+    <div class="contact-card">
+      <div class="cc-icon">🎓</div>
+      <div class="cc-label">Institute</div>
+      <div class="cc-value">IIM Sirmaur · MBA 2026</div>
+    </div>
+    <div class="contact-card">
+      <div class="cc-icon">📍</div>
+      <div class="cc-label">Availability</div>
+      <div class="cc-value" style="color:#76ff03;">Open to Relocation</div>
+    </div>
+  </div>
+  <a href="/cdn-cgi/l/email-protection#610a140c0013000c13041209020900140509001318585621060c00080d4f020e0c" class="btn-primary" sty
